@@ -1,29 +1,37 @@
 package vezbe4;
 
 public class Circle {
-	
-	private geometrija center;
-	private double radius;
+
+	private Point center;
+	private int radius;
 	private boolean selected;
 	
-	public geometrija getCenter() {
+	public double circumference() {
+		return 2*radius*Math.PI;
+	}
+	
+	public double area() {
+		return Math.PI * radius * radius;
+	}
+	
+	public Point getCenter() {
 		return center;
 	}
-	public void setCenter(geometrija center) {
+	public void setCenter(Point center) {
 		this.center = center;
 	}
-	public double getRadius() {
+	public int getRadius() {
 		return radius;
 	}
-	public void setRadius(double radius) {
+	public void setRadius(int radius) {
 		this.radius = radius;
 	}
-	
-	public double area(double r)
-	{
-		return r*r*3.14;
+	public boolean isSelected() {
+		return selected;
+	}
+	public void setSelected(boolean selected) {
+		this.selected = selected;
 	}
 	
 	
-
 }

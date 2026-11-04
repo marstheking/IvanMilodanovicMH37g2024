@@ -3,31 +3,53 @@ package vezbe4;
 public class Line {
 
 	
-	private geometrija startPoint;
-	private geometrija endPoint;
+	private Point startPoint;
+	private Point endPoint;
 	private boolean selected;
 	
-	/*public double lenght()
+	public Line()
 	{
-		//return startPoint.distance(endPoint);
-	}*/
+	}
+	
+	public Line(Point startPoint, Point endPoint)
+	{
+		this.startPoint=startPoint;
+		this.endPoint=endPoint;
+	}
+	public Line(Point startPoint, Point endPoint, boolean selected)
+	{
+		this(startPoint,endPoint);
+		this.selected=selected;
+	}
+	
+	public double lenght()
+	{
+		return startPoint.distance(endPoint);
+	}
+	
+	@Override
+	public String toString()
+	{
+		return String.format("(%s, %s) -> (%s,%s)", startPoint.getX(), startPoint.getY(), endPoint.getX(), endPoint.getY());
+		//return "(" + x + ", " + y + ")";
+	}
 	
 	
-	public geometrija getStartPoint()
+	public Point getStartPoint()
 	{
 		return startPoint;
 	}
 	
-	public void setStartPoint(geometrija startPoint)
+	public void setStartPoint(Point startPoint)
 	{
 		this.startPoint=startPoint;
 	}
 
-	public geometrija getEndPoint() {
+	public Point getEndPoint() {
 		return endPoint;
 	}
 
-	public void setEndPoint(geometrija endPoint) {
+	public void setEndPoint(Point endPoint) {
 		this.endPoint = endPoint;
 	}
 	
