@@ -28,6 +28,18 @@ public class Rectangle {
 		return String.format("(%s, %s, %s)", upperLeft.getX(), width.getY(), height.getX());
 	}*/
 	
+	public boolean contains(int x, int y)
+	{
+		return
+		(x >= upperLeft.getX() && x <= upperLeft.getX() + width)
+		&&
+		(y>= upperLeft.getY() && y<= upperLeft.getY() + height);
+	}
+	
+	public boolean contains(Point click)
+	{
+		return contains(click.getX(), click.getY());
+	}
 	
 	public Point getUpperLeft() {
 		return upperLeft;
@@ -35,6 +47,8 @@ public class Rectangle {
 	public void setUpperLeft(Point upperLeft) {
 		this.upperLeft = upperLeft;
 	}
+	
+	
 	
 	
 	public double getHeight() {

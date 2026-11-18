@@ -2,9 +2,23 @@ package vezbe4;
 
 public class Circle {
 
-	private Point center;
-	private int radius;
+	protected Point center;
+	protected int radius;
 	private boolean selected;
+	
+	public Circle()
+	{}
+	
+	public Circle(Point center, int radius)
+	{
+		this.center=center;
+		this.radius=radius;
+	}
+	public Circle (Point center, int radius, boolean selected)
+	{
+		this(center,radius);
+		this.selected=selected;
+	}
 	
 	public double circumference() {
 		return 2*radius*Math.PI;
@@ -12,6 +26,16 @@ public class Circle {
 	
 	public double area() {
 		return Math.PI * radius * radius;
+	}
+	
+	public boolean contains(int x, int y)
+	{
+		return center.distance(new Point(x,y))<= radius;
+	}
+	
+	public boolean contains(Point click)
+	{
+		return contains(click.getX(),click.getY());
 	}
 	
 	public Point getCenter() {

@@ -35,6 +35,11 @@ public class Point {
 		
 	}
 	
+	public boolean contains(int x, int y)
+	{
+		return distance(new Point(x,y)) <= 2;
+	}
+	
 	@Override
 	public boolean equals(Object o)
 	{

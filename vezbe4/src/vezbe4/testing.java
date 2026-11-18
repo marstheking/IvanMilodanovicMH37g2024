@@ -36,9 +36,33 @@ public class testing {
 		System.out.println(r1.equals(r1));
 		
 		System.out.println("test");
-		p1.equals(p1);
-		p1.equals(p2);
+		//p1.equals(p1);
+		//p1.equals(p2);
 		//p1.equals(ob);
+		
+		
+		
+		Point click= new Point(50,50);
+		System.out.println(r1.contains(click));
+		
+		Circle c1 = new Circle(new Point(30,30),30);
+		System.out.println(c1.contains(click));
+		
+		
+		
+		Donut d1= new Donut(new Point(50,50),100,30);
+		System.out.println("centar kruga je " + d1.getCenter());
+		System.out.println("radijus kruga je " + d1.getRadius());
+		System.out.println("povrsina kruga je " + d1.area());
+		
+		
+		
+		System.out.println(d1 instanceof Donut);
+		System.out.println(d1 instanceof Circle);
+		System.out.println(d1 instanceof Object);
+		
+		
+		
 		
 	}
 }
