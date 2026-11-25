@@ -1,10 +1,10 @@
 package vezbe4;
 
-public class Circle {
+public class Circle extends Shape {
 
 	protected Point center;
 	protected int radius;
-	private boolean selected;
+	
 	
 	public Circle()
 	{}
@@ -55,6 +55,28 @@ public class Circle {
 	}
 	public void setSelected(boolean selected) {
 		this.selected = selected;
+	}
+
+	@Override
+	public void moveTo(int x, int y) {
+		center.moveTo(x, y);
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		center.moveBy(byX, byY);
+		
+	}
+
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Circle)
+		{
+			Circle temp= (Circle) o;
+			return (int) (area()-temp.area());
+		}
+		return 0;
 	}
 	
 	

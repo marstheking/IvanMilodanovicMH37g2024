@@ -1,11 +1,11 @@
 package vezbe4;
 
-public class Line {
+public class Line extends Shape {
 
 	
 	private Point startPoint;
 	private Point endPoint;
-	private boolean selected;
+	
 	
 	public Line()
 	{
@@ -31,6 +31,19 @@ public class Line {
 	{
 		Point click = new Point(x,y);
 		return (lenght()- (startPoint.distance(click) + endPoint.distance(click))) <=2;
+	}
+	
+	@Override
+	public void moveTo(int x, int y) {
+		
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		startPoint.moveBy(byX, byY);
+		endPoint.moveBy(byX, byY);
+		
 	}
 	
 	@Override
@@ -63,4 +76,16 @@ public class Line {
 	{
 		return selected;
 	}
+
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Line)
+		{
+			Line temp=(Line)o;
+			return (int) (lenght()-temp.lenght());
+		}
+		return 0;
+	}
+
+	
 }

@@ -51,7 +51,7 @@ public class testing {
 		
 		
 		Donut d1= new Donut(new Point(50,50),100,30);
-		System.out.println("centar kruga je " + d1.getCenter());
+		/*System.out.println("centar kruga je " + d1.getCenter());
 		System.out.println("radijus kruga je " + d1.getRadius());
 		System.out.println("povrsina kruga je " + d1.area());
 		
@@ -59,7 +59,19 @@ public class testing {
 		
 		System.out.println(d1 instanceof Donut);
 		System.out.println(d1 instanceof Circle);
-		System.out.println(d1 instanceof Object);
+		System.out.println(d1 instanceof Object);*/
+		
+		l1.setEndPoint(p2);
+		System.out.println(l1);
+		l1.moveBy(50, 50);
+		System.out.println(l1);
+		
+		
+		
+		
+		
+		
+		
 		
 		
 		

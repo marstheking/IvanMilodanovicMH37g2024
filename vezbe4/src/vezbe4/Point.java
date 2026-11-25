@@ -1,11 +1,11 @@
 package vezbe4;
 
-public class Point {
+public class Point extends Shape {
 
 	private int x;
 	private int y;
-	private boolean selected;
 	
+	//private boolean selected;
 	
 	
 	public Point()
@@ -35,6 +35,7 @@ public class Point {
 		
 	}
 	
+	@Override
 	public boolean contains(int x, int y)
 	{
 		return distance(new Point(x,y)) <= 2;
@@ -81,12 +82,31 @@ public class Point {
 	public void setY(int y) {
 		this.y = y;
 	}
-	public boolean isSelected() {
-		return selected;
+
+	@Override
+	public void moveTo(int x, int y) {
+		this.x=x;
+		this.y=y;
+		
 	}
-	public void setSelected(boolean selected) {
-		this.selected = selected;
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		x+=byX;
+		y+=byY;
+		
 	}
+
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Point)
+		{
+			Point temp=(Point) o;
+			return(int) (distance(new Point(0,0))-(temp.distance(new Point(0,0))));
+		}
+		return 0;
+	}
+	
 	
 	
 }

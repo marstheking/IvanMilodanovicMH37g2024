@@ -1,12 +1,12 @@
 package vezbe4;
 
-public class Rectangle {
+public class Rectangle extends Shape {
 
 	
 	private Point upperLeft;
 	private double width;
 	private double height;
-	private boolean selected;
+	
 	
 	public Rectangle(Point upperLeft,double width, double height)
 	{
@@ -71,6 +71,28 @@ public class Rectangle {
 	{
 		return selected;
 	}
+
+	@Override
+	public void moveTo(int x, int y) {
+		upperLeft.moveTo(x, y);
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		upperLeft.moveBy(byX, byY);
+		
+	}
+
+	/*@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Rectangle)
+		{
+			Rectangle temp= (Rectangle) o;
+			return (int) (area()-temp.area());
+		}
+		return 0;
+	}*/
 	
 	
 	
