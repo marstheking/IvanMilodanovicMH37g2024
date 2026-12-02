@@ -1,5 +1,7 @@
 package vezbe4;
 
+import java.awt.Graphics;
+
 public class Rectangle extends Shape {
 
 	
@@ -19,6 +21,12 @@ public class Rectangle extends Shape {
 	{
 		this(upperLeft,width, height);
 		this.selected=selected;
+		
+	}
+	
+	@Override
+	public void draw(Graphics g) {
+		g.drawRect(upperLeft.getX(),upperLeft.getY(),(int)width,(int)height);
 		
 	}
 	
@@ -83,6 +91,14 @@ public class Rectangle extends Shape {
 		upperLeft.moveBy(byX, byY);
 		
 	}
+
+	@Override
+	public int compareTo(Shape o) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	
 
 	/*@Override
 	public int compareTo(Shape o) {

@@ -1,5 +1,7 @@
 package vezbe4;
 
+import java.awt.Graphics;
+
 public class Point extends Shape {
 
 	private int x;
@@ -55,6 +57,13 @@ public class Point extends Shape {
 		return false;
 	}
 	
+	@Override
+	public void draw(Graphics g) {
+		g.drawLine(x+3,y,x-3,y);
+		g.drawLine(x,y+3,x,y-3);
+		
+	}
+	
 	
 	
 	public double area(double x, double y)
@@ -106,6 +115,8 @@ public class Point extends Shape {
 		}
 		return 0;
 	}
+
+	
 	
 	
 	

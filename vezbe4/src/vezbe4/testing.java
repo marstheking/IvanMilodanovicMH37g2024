@@ -69,6 +69,21 @@ public class testing {
 		
 		
 		
+		int niz[]= new int[10];
+		
+		for(int i=0;i<10;i++)
+		{
+			niz[i]=i+1;
+			niz[i]*=5;
+		}
+		for(int i=0;i<10;i++)
+		{
+			System.out.print(niz[i] + " ");
+		}
+		
+		
+		
+		
 		
 		
 		

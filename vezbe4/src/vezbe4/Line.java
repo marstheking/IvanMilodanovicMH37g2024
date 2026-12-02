@@ -1,5 +1,7 @@
 package vezbe4;
 
+import java.awt.Graphics;
+
 public class Line extends Shape {
 
 	
@@ -21,6 +23,13 @@ public class Line extends Shape {
 		this(startPoint,endPoint);
 		this.selected=selected;
 	}
+	
+	@Override
+	public void draw(Graphics g) {
+		g.drawLine(startPoint.getX(),startPoint.getY(),endPoint.getX(),endPoint.getY());
+		
+	}
+
 	
 	public double lenght()
 	{
@@ -87,5 +96,6 @@ public class Line extends Shape {
 		return 0;
 	}
 
+	
 	
 }

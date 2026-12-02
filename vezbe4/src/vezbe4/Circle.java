@@ -1,5 +1,7 @@
 package vezbe4;
 
+import java.awt.Graphics;
+
 public class Circle extends Shape {
 
 	protected Point center;
@@ -18,6 +20,12 @@ public class Circle extends Shape {
 	{
 		this(center,radius);
 		this.selected=selected;
+	}
+	
+	@Override
+	public void draw(Graphics g) {
+		g.drawOval(center.getX()-radius,center.getY()-radius,radius*2,radius*2);
+		
 	}
 	
 	public double circumference() {
@@ -78,6 +86,8 @@ public class Circle extends Shape {
 		}
 		return 0;
 	}
+
+	
 	
 	
 }
